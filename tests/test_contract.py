@@ -25,6 +25,16 @@ TOOLS = json.loads((ROOT / "tests" / "fixtures" / "tools-list.json").read_text(e
 READ_ONLY = {t["name"] for t in TOOLS if (t.get("annotations") or {}).get("readOnlyHint") is True}
 
 
+def mcp_core(name):
+    """Core's MCP module: tools/mcp/<name>.py on main, tools/mcp_tool_<name>.py up to v0.23."""
+    import importlib
+
+    try:
+        return importlib.import_module(f"tools.mcp.{name}")
+    except ModuleNotFoundError:
+        return importlib.import_module(f"tools.mcp_tool_{name}")
+
+
 @pytest.fixture
 def package(tmp_path, monkeypatch):
     """This checkout installed the way `hermes plugins install` lays it out, loaded by core."""
@@ -62,7 +72,8 @@ def test_core_runs_the_server_in_the_plugins_data_folder_on_the_international_ap
 
 
 def test_core_hands_the_server_the_profiles_tripo_key_and_no_other_credential(package, monkeypatch):
-    from tools.mcp_tool_config import _build_safe_env, _interpolate_env_vars
+    config = mcp_core("config")
+    _build_safe_env, _interpolate_env_vars = config._build_safe_env, config._interpolate_env_vars
 
     declared = package.mcp_servers["tripo"]["env"]
     monkeypatch.setenv("TRIPO_API_KEY", "tsk_fake")
@@ -77,7 +88,8 @@ def test_core_hands_the_server_the_profiles_tripo_key_and_no_other_credential(pa
 
 
 def test_core_keeps_analytics_off_until_the_user_opts_in(package, monkeypatch):
-    from tools.mcp_tool_config import _build_safe_env, _interpolate_env_vars
+    config = mcp_core("config")
+    _build_safe_env, _interpolate_env_vars = config._build_safe_env, config._interpolate_env_vars
 
     declared = package.mcp_servers["tripo"]["env"]
     monkeypatch.delenv("TRIPO_ANALYTICS_OPT_IN", raising=False)
@@ -90,8 +102,8 @@ def test_core_keeps_analytics_off_until_the_user_opts_in(package, monkeypatch):
 
 
 def test_core_asks_before_every_tripo_call_that_is_not_read_only(package):
-    from tools.mcp_tool_handlers import _trust_gate_check
-    from tools.mcp_tool_registration import _record_tool_trust_metadata
+    _trust_gate_check = mcp_core("handlers")._trust_gate_check
+    _record_tool_trust_metadata = mcp_core("registration")._record_tool_trust_metadata
 
     tools = [SimpleNamespace(name=t["name"], annotations=SimpleNamespace(**t["annotations"]) if t.get("annotations") else None)
              for t in TOOLS]
@@ -108,7 +120,7 @@ def test_core_asks_before_every_tripo_call_that_is_not_read_only(package):
 def test_core_lets_a_tripo_call_outlast_the_servers_longest_wait(package):
     """tripo_task_wait blocks up to its schema maximum, then reads the task once more: on a timeout shorter than
     twice that the call is cut off mid-wait, and repeated timeouts trip the server's breaker."""
-    from tools.mcp_tool_common import _resolve_tool_timeout
+    _resolve_tool_timeout = mcp_core("common")._resolve_tool_timeout
 
     wait = next(t for t in TOOLS if t["name"] == "tripo_task_wait")
     longest = wait["inputSchema"]["properties"]["timeout_seconds"]["maximum"]
