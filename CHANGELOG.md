@@ -7,6 +7,9 @@
   texture defaults).
 - Analytics stay off by default; `hermes config set TRIPO_ANALYTICS_OPT_IN 1` opts in, and
   `README.md` discloses what is then sent.
+- Tool reference synced with tripo-cli 0.11.5: generation and texture `v2.5` (`v2.5-20250123`),
+  segmentation `v1.0-20250506` and image models `chat_image_1` / `chat_image_1.5` are retired and
+  rejected. Rig `v2.5-20260210` and mesh completion `v1.0-20250506` are unchanged.
 
 ## 0.1.1
 

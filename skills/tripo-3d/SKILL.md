@@ -229,7 +229,7 @@ parameters never pick another model. On P2, v3-only options (`geometry_quality`,
 quads) is rejected, so set `model: "v3.1"` explicitly when those are needed.
 P2 is the default P-series model; P1 only when the
 user names it or picks it as the lower-cost option;
-v3.0 and v2.5 only to reproduce old work. Visual quality or texture quality never picks a geometry
+v3.0 only to reproduce old work (v2.5 is retired and rejected). Visual quality or texture quality never picks a geometry
 model. Confirm the model before spending (the `clarify` choice in Procedure step 1, this pick
 first) and re-confirm any paid model change. Images get the same question unless the user names a
 model: `seedream_v4` first for text, `seedream_v5` first for editing. Details and limits:

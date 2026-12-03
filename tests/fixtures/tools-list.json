@@ -1,5 +1,5 @@
 {
-  "tripo_cli": "0.11.3",
+  "tripo_cli": "0.11.5",
   "toolset": "full",
   "tools": [
     {
@@ -64,7 +64,7 @@
                     "model": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 / v2.5-20250123 (H3.0 / H2.5) are legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+                      "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
                     },
                     "texture": {
                       "type": "boolean",
@@ -82,7 +82,7 @@
                         "detailed",
                         "extreme"
                       ],
-                      "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
+                      "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. extreme is 8K and costs extra credits."
                     },
                     "texture_version": {
                       "type": "string",
@@ -90,15 +90,13 @@
                         "v3.5",
                         "v3.5-20260815",
                         "v3.0",
-                        "v3.0-20250812",
-                        "v2.5",
-                        "v2.5-20250123"
+                        "v3.0-20250812"
                       ],
-                      "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
+                      "description": "Texture model independent of geometry. Accepts v3.5, v3.0 and their full version IDs. Omitted or v3.0 runs as v3.5."
                     },
                     "delight": {
                       "type": "boolean",
-                      "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
+                      "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5."
                     },
                     "geometry_quality": {
                       "type": "string",
@@ -304,7 +302,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 / v2.5-20250123 (H3.0 / H2.5) are legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -322,7 +320,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -330,15 +328,13 @@
               "v3.5",
               "v3.5-20260815",
               "v3.0",
-              "v3.0-20250812",
-              "v2.5",
-              "v2.5-20250123"
+              "v3.0-20250812"
             ],
-            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0 and their full version IDs. Omitted or v3.0 runs as v3.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5."
           },
           "geometry_quality": {
             "type": "string",
@@ -616,7 +612,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 / v2.5-20250123 (H3.0 / H2.5) are legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -634,7 +630,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -642,15 +638,13 @@
               "v3.5",
               "v3.5-20260815",
               "v3.0",
-              "v3.0-20250812",
-              "v2.5",
-              "v2.5-20250123"
+              "v3.0-20250812"
             ],
-            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0 and their full version IDs. Omitted or v3.0 runs as v3.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5."
           },
           "geometry_quality": {
             "type": "string",
@@ -834,7 +828,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 / v2.5-20250123 (H3.0 / H2.5) are legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -852,7 +846,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -860,15 +854,13 @@
               "v3.5",
               "v3.5-20260815",
               "v3.0",
-              "v3.0-20250812",
-              "v2.5",
-              "v2.5-20250123"
+              "v3.0-20250812"
             ],
-            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0 and their full version IDs. Omitted or v3.0 runs as v3.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5."
           },
           "geometry_quality": {
             "type": "string",
@@ -1095,8 +1087,6 @@
               "banana",
               "banana_pro",
               "banana2",
-              "chat_image_1",
-              "chat_image_1.5",
               "chat_image_2",
               "chat_image_2.5_flare",
               "chat_image_2.5_sunburst",
@@ -1104,7 +1094,7 @@
               "gemini-3-pro",
               "gemini-3.1-flash"
             ],
-            "description": "default seedream_v4 (text) / seedream_v5 (image edit; seedream_v4 not accepted there); chat_image_2.5_flare = faster tier, chat_image_2.5_sunburst = refined tier that best preserves untouched areas when editing; chat_image_1 is retired (rejected locally since 2026-10-23) and chat_image_1.5 on 2026-12-01; gemini-2.5-flash / gemini-3-pro / gemini-3.1-flash are sent as banana / banana_pro / banana2"
+            "description": "default seedream_v4 (text) / seedream_v5 (image edit; seedream_v4 not accepted there); chat_image_2.5_flare = faster tier, chat_image_2.5_sunburst = refined tier that best preserves untouched areas when editing; chat_image_1 and chat_image_1.5 are retired; gemini-2.5-flash / gemini-3-pro / gemini-3.1-flash are sent as banana / banana_pro / banana2"
           },
           "template": {
             "type": "string",
@@ -1119,7 +1109,7 @@
           },
           "size": {
             "type": "string",
-            "description": "output size, default 2048x2048; accepted values differ per model: banana fixed 1024x1024/832x1248/1248x832/864x1184/1184x864/896x1152/1152x896/768x1344/1344x768/1536x672; banana_pro 1K/2K/4K or WxH; banana2 0.5K/1K/2K/4K; seedream_v4 2K/4K, seedream_v5 2K/3K (WxH within 1:16–16:1); chat_image_1.5 1024x1024/1024x1536/1536x1024/auto; chat_image_2/2.5 auto or WxH with each side ≤3840 and a multiple of 16, long side ≤3× short side, 655360–8294400 total pixels"
+            "description": "output size, default 2048x2048; accepted values differ per model: banana fixed 1024x1024/832x1248/1248x832/864x1184/1184x864/896x1152/1152x896/768x1344/1344x768/1536x672; banana_pro 1K/2K/4K or WxH; banana2 0.5K/1K/2K/4K; seedream_v4 2K/4K, seedream_v5 2K/3K (WxH within 1:16–16:1); chat_image_2/2.5 auto or WxH with each side ≤3840 and a multiple of 16, long side ≤3× short side, 655360–8294400 total pixels"
           },
           "aspect_ratio": {
             "type": "string",
@@ -1698,7 +1688,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. extreme is 8K and costs extra credits."
           },
           "pbr": {
             "type": "boolean",
@@ -1717,11 +1707,9 @@
               "v3.5",
               "v3.5-20260815",
               "v3.0",
-              "v3.0-20250812",
-              "v2.5",
-              "v2.5-20250123"
+              "v3.0-20250812"
             ],
-            "description": "Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5."
+            "description": "Accepts v3.5, v3.0 and their full version IDs. Omitted or v3.0 runs as v3.5."
           },
           "prompt": {
             "type": "string",
@@ -1786,7 +1774,7 @@
           },
           "delight": {
             "type": "boolean",
-            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5."
           }
         },
         "required": [
@@ -2428,7 +2416,7 @@
     {
       "name": "tripo_segment",
       "title": "Segment mesh into parts",
-      "description": "Split a model into named parts (e.g. for per-part editing or conversion). input accepts a model-producing task_id, a file_token, or a model file URL. v1.0 (default) is geometry-based; v2.0 (Beta) adds semantic labels with granularity/connectivity controls or a reference mask. Follow up with tripo_mesh_complete to close the cut surfaces.",
+      "description": "Split a model into named parts (e.g. for per-part editing or conversion). input accepts a model-producing task_id, a file_token, or a model file URL. v2.0 (the only model) adds semantic labels with granularity/connectivity controls or a reference mask. Follow up with tripo_mesh_complete to close the cut surfaces.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2440,7 +2428,6 @@
           "model": {
             "type": "string",
             "enum": [
-              "v1.0-20250506",
               "v2.0-20260430"
             ]
           },

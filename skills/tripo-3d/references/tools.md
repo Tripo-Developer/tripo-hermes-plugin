@@ -56,7 +56,7 @@ tools skip the prompt).
 | **P2** | game, real-time, editable or quad assets | `face_limit` 48–50000 tri / 48–25000 quad; `quad`; no `smart_low_poly`, `generate_parts`, `geometry_quality`; costs more than v3.1 and P1 |
 | **v3.1** | dense geometry, film, render, print, v3-only options | full parameter set |
 | **P1** | lower cost, only when the user names it or picks it | `face_limit` 50–20000; no `quad`, `smart_low_poly`, `generate_parts`, `geometry_quality` |
-| v3.0, v2.5 | reproducing old work only | v2.5 has no `geometry_quality`, `quad`, `smart_low_poly`, `generate_parts`, `auto_size`, `compress` (removed with a note) |
+| v3.0 | reproducing old work only | v2.5 is retired and rejected; do not offer it |
 
 Website names map to these rows: H3.1 → `v3.1`, P1.0 → `P1`, P2.0 → `P2`. When `model` is omitted
 the server uses P2. An explicit user model or `default_model` setting takes priority. Confirm before
@@ -72,8 +72,8 @@ For `tripo_text_to_3d`, `tripo_image_to_3d` and `tripo_multiview_to_3d`.
 | `face_limit` | adaptive | upper bound on faces; P2 and P1 ranges above |
 | `texture`, `pbr` | `true`, `false` | `pbr: true` only when the user explicitly asks for PBR; it forces `texture: true`; both `false` = bare geometry, no texture credits |
 | `texture_quality` | `standard` | `detailed` (HD), `extreme` (8K), `fast` (requires effective v3.5) |
-| `texture_version` | v3.5 (v2.5 for H2.5 geometry) | accepts `v3.5`, `v3.0`, and `v2.5`. The API runs v3.0 as v3.5 |
-| `delight` | `true` for explicit v3.5, `false` for default v3.5 or explicit v3.0 | Remove baked-in lighting from the reference. Explicit values take priority with effective v3.5. v2.5 ignores this setting |
+| `texture_version` | v3.5 | accepts `v3.5` and `v3.0`. The API runs v3.0 as v3.5; v2.5 is retired and rejected |
+| `delight` | `true` for explicit v3.5, `false` for default v3.5 or explicit v3.0 | Remove baked-in lighting from the reference. Explicit values take priority with effective v3.5 |
 | `geometry_quality` | `standard` | `detailed` = finer geometry, up to 2M faces; v3.x only |
 | `quad` | `false` | quad mesh, delivered as FBX; v3.x and P2 |
 | `smart_low_poly` | `false` | hand-modelled-style low poly; `face_limit` 500–20000 tri / 500–10000 quad; v3.x only |
@@ -95,7 +95,7 @@ finished `tripo_image_to_multiview` / `tripo_edit_multiview` task.
 
 | tool | arguments and constraints |
 |---|---|
-| `tripo_texture` | `texture_quality`, `pbr` (`false` unless the user explicitly asks for PBR), `texture_seed`, `texture_alignment`, `bake`, `delight`, `part_names` (segmented models), `compress`; `model` `v3.5` (API default), `v3.0` (runs as v3.5), `v2.5`. `fast` requires effective v3.5. Omitted or v3.0 defaults `delight` to false, explicit v3.5 defaults it to true. Guidance: one of `prompt` (with optional `style_image`), `image`, or `images` (front, left, back, right) |
+| `tripo_texture` | `texture_quality`, `pbr` (`false` unless the user explicitly asks for PBR), `texture_seed`, `texture_alignment`, `bake`, `delight`, `part_names` (segmented models), `compress`; `model` `v3.5` (API default) or `v3.0` (runs as v3.5). `fast` requires effective v3.5. Omitted or v3.0 defaults `delight` to false, explicit v3.5 defaults it to true. Guidance: one of `prompt` (with optional `style_image`), `image`, or `images` (front, left, back, right) |
 | `tripo_convert` | `format` GLTF/USDZ/FBX/OBJ/STL/3MF (3MF = single-colour print). Mesh: `face_limit`, `quad`, `force_symmetry`, `flatten_bottom` + `flatten_bottom_threshold`. Texture: `texture_size` (4096), `texture_format`, `bake`, `pack_uv`, `export_vertex_colors`. Export: `pivot_to_center_bottom`, `scale_factor`, `auto_size`, `with_animation`, `animate_in_place`, `part_names`, `export_orientation`, `fbx_preset` blender/3dsmax/mixamo. Quads cannot export GLTF |
 | `tripo_import_model` | an existing model (local path, URL or file_token) becomes a task with a preview |
 | `tripo_rig_check` | free; result says `riggable` and the recommended `rig_type` |
@@ -103,7 +103,7 @@ finished `tripo_image_to_multiview` / `tripo_edit_multiview` task.
 | `tripo_animate` | `task_id` of a rig task; `animations` (≤5, billed per clip); `out_format`; `animate_in_place` (game code drives movement); `export_with_geometry` |
 | `tripo_decimate` | `face_limit` target 500–20000 tri / 500–10000 quad (a target, not a ceiling); `quad`; `bake` (true); `part_names`; `model` v2.0 (default), v3.0 (with `smart_uv`, billed higher), v1.0 (up to 2M faces, needs `face_limit`, no `bake`) |
 | `tripo_smart_uv` | separate billed UV re-layout for inputs ≤80,000 equivalent triangles (one quad counts two); `bake`, `export_orientation`, `compress`. Its `uv_render_url` is a UV preview, not the model |
-| `tripo_segment` | `model` `v1.0-20250506` (geometry-based, default) or `v2.0-20260430` (semantic) with `segmentation_granularity`, `split_by_connectivity`, `ref_image`; any of these without `model` selects v2.0, and with an explicit v1.0 they are rejected |
+| `tripo_segment` | `model` `v2.0-20260430` (semantic, the only model; v1.0 is retired and rejected) with `segmentation_granularity`, `split_by_connectivity`, `ref_image` |
 | `tripo_mesh_complete` | `task_id` of a segment task; `completion_mode` `ai_completion` or the cheaper `quick_cap`; `part_names` |
 | `tripo_smart_segment` | `seg_type` `model` (GLB only) or `image`; `granularity` coarse/medium/fine; `hint` naming the parts; `transform` |
 
@@ -125,16 +125,14 @@ Ask for v1.0 up front when the user wants dances, greetings or sports clips.
   in `negative_prompt`.
 - Image models: `seedream_v4` (text default, not for editing), `seedream_v5` (editing default),
   `banana`, `banana_pro`, `banana2`, `chat_image_2`, `chat_image_2.5_flare` (faster),
-  `chat_image_2.5_sunburst` (keeps untouched regions). `chat_image_1` is retired and
-  `chat_image_1.5` retires on 2026-12-01 and remains available before then when supported by the
-  current schema. Never silently replace an explicitly requested paid image model; explain any
+  `chat_image_2.5_sunburst` (keeps untouched regions). `chat_image_1` and
+  `chat_image_1.5` are retired and rejected. Never silently replace an explicitly requested paid image model; explain any
   retirement or incompatibility and ask the user to choose. `quality` applies to `chat_image_2` and the 2.5 models,
   `background` to the 2.5 models only; `aspect_ratio` to banana models; `watermark` to seedream.
 - `size` (default 2048x2048; billed by tier) depends on the model: `banana` fixed sizes only
   (1024x1024, 832x1248, 1248x832, 864x1184, 1184x864, 896x1152, 1152x896, 768x1344, 1344x768,
   1536x672); `banana_pro` 1K/2K/4K or WxH; `banana2` 0.5K/1K/2K/4K; `seedream_v4` 2K/4K and
-  `seedream_v5` 2K/3K (or WxH within 1:16–16:1); `chat_image_1.5` 1024x1024, 1024x1536, 1536x1024
-  or auto; `chat_image_2` and 2.5 auto or WxH (sides ≤3840 and multiples of 16, long side ≤3×
+  `seedream_v5` 2K/3K (or WxH within 1:16–16:1); `chat_image_2` and 2.5 auto or WxH (sides ≤3840 and multiples of 16, long side ≤3×
   short, 655360–8294400 pixels). `output_format` png/jpeg.
 - `tripo_image_to_multiview` makes a four-view sheet; `tripo_edit_multiview` takes it plus 1–4
   `{view, prompt}` edits; either feeds `tripo_multiview_to_3d` via `multiview_task_id`.

@@ -115,10 +115,10 @@ PRICES = _flat(SKILL_DOCS["skills/tripo-3d/references/tools.md"].split("\n## Pri
 
 
 def test_every_offered_image_model_has_a_price():
-    """The model choice quotes each option's credits; gemini-* names are aliases and chat_image_1* are retiring."""
+    """The model choice quotes each option's credits; gemini-* names are aliases."""
     image = next(t for t in TOOLS if t["name"] == "tripo_generate_image")
     offered = {m for m in image["inputSchema"]["properties"]["model"]["enum"]
-               if not m.startswith(("gemini-", "chat_image_1"))}
+               if not m.startswith("gemini-")}
     assert offered <= set(re.findall(r"`([\w.]+)`", PRICES)), offered - set(re.findall(r"`([\w.]+)`", PRICES))
 
 
