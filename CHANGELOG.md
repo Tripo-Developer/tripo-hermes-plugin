@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- Run `tripo-cli@latest` instead of a pinned release, so tripo-cli updates reach every session
+  without a plugin update. Tool reference synced with tripo-cli 0.11.3 (opt-in analytics, updated
+  texture defaults).
+- Analytics stay off by default; `hermes config set TRIPO_ANALYTICS_OPT_IN 1` opts in, and
+  `README.md` discloses what is then sent.
+
 ## 0.1.1
 
 - Add `TRIPO_CLIENT_APP=hermes` and `TRIPO_DISTRIBUTION_CHANNEL=hermes_plugin` to `mcp.json` so

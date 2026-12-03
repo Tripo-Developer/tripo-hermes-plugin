@@ -1,5 +1,5 @@
 {
-  "tripo_cli": "0.11.1",
+  "tripo_cli": "0.11.3",
   "toolset": "full",
   "tools": [
     {
@@ -82,7 +82,7 @@
                         "detailed",
                         "extreme"
                       ],
-                      "description": "fast = quickest, same size and credits as standard, needs texture model v3.5 (picked automatically when texture_version is omitted); extreme = 8K, extra credits"
+                      "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
                     },
                     "texture_version": {
                       "type": "string",
@@ -94,11 +94,11 @@
                         "v2.5",
                         "v2.5-20250123"
                       ],
-                      "description": "texture model, independent of the geometry model: v3.5 = newest (needed for fast/delight); default follows the geometry (v2.5 → v2.5, otherwise v3.0); short names and full IDs (v3.5-20260815 …) are accepted"
+                      "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
                     },
                     "delight": {
                       "type": "boolean",
-                      "description": "remove baked-in lighting from the reference before texturing (default true; texture model v3.5 only)"
+                      "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
                     },
                     "geometry_quality": {
                       "type": "string",
@@ -322,7 +322,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast = quickest, same size and credits as standard, needs texture model v3.5 (picked automatically when texture_version is omitted); extreme = 8K, extra credits"
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -334,11 +334,11 @@
               "v2.5",
               "v2.5-20250123"
             ],
-            "description": "texture model, independent of the geometry model: v3.5 = newest (needed for fast/delight); default follows the geometry (v2.5 → v2.5, otherwise v3.0); short names and full IDs (v3.5-20260815 …) are accepted"
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "remove baked-in lighting from the reference before texturing (default true; texture model v3.5 only)"
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
           },
           "geometry_quality": {
             "type": "string",
@@ -634,7 +634,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast = quickest, same size and credits as standard, needs texture model v3.5 (picked automatically when texture_version is omitted); extreme = 8K, extra credits"
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -646,11 +646,11 @@
               "v2.5",
               "v2.5-20250123"
             ],
-            "description": "texture model, independent of the geometry model: v3.5 = newest (needed for fast/delight); default follows the geometry (v2.5 → v2.5, otherwise v3.0); short names and full IDs (v3.5-20260815 …) are accepted"
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "remove baked-in lighting from the reference before texturing (default true; texture model v3.5 only)"
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
           },
           "geometry_quality": {
             "type": "string",
@@ -852,7 +852,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast = quickest, same size and credits as standard, needs texture model v3.5 (picked automatically when texture_version is omitted); extreme = 8K, extra credits"
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
           },
           "texture_version": {
             "type": "string",
@@ -864,11 +864,11 @@
               "v2.5",
               "v2.5-20250123"
             ],
-            "description": "texture model, independent of the geometry model: v3.5 = newest (needed for fast/delight); default follows the geometry (v2.5 → v2.5, otherwise v3.0); short names and full IDs (v3.5-20260815 …) are accepted"
+            "description": "Texture model independent of geometry. Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5. With v2.5 geometry, omission keeps v2.5."
           },
           "delight": {
             "type": "boolean",
-            "description": "remove baked-in lighting from the reference before texturing (default true; texture model v3.5 only)"
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
           },
           "geometry_quality": {
             "type": "string",
@@ -1698,7 +1698,7 @@
               "detailed",
               "extreme"
             ],
-            "description": "fast = quickest, same credits as standard, needs model v3.5 (picked automatically when model is omitted)"
+            "description": "fast is quickest and costs the same as standard. It works with v3.5, including requests mapped to v3.5 by the server. v2.5 textures do not support fast. extreme is 8K and costs extra credits."
           },
           "pbr": {
             "type": "boolean",
@@ -1721,7 +1721,7 @@
               "v2.5",
               "v2.5-20250123"
             ],
-            "description": "texture model version (default v3.0; v3.5 = newest, needed for fast/delight); short names and full IDs (v3.5-20260815 …) are accepted"
+            "description": "Accepts v3.5, v3.0, v2.5 and their full version IDs. Omitted or v3.0 runs as v3.5. Explicit v2.5 runs as v2.5."
           },
           "prompt": {
             "type": "string",
@@ -1786,7 +1786,7 @@
           },
           "delight": {
             "type": "boolean",
-            "description": "remove baked-in lighting from the reference before texturing (default true; model v3.5 only)"
+            "description": "Remove baked-in lighting from the reference. With v3.5 textures, an explicit value wins. If omitted, defaults to true only when you explicitly select v3.5. Ignored on v2.5 textures."
           }
         },
         "required": [

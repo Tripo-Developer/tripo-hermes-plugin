@@ -4,13 +4,14 @@
     "tripo": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "tripo-cli@0.11.1", "mcp", "--toolset", "full"],
+      "args": ["-y", "tripo-cli@latest", "mcp", "--toolset", "full"],
       "cwd": "${PLUGIN_DATA}",
       "env": {
         "TRIPO_API_KEY": "${TRIPO_API_KEY}",
         "TRIPO_HOME": "${PLUGIN_DATA}/tripo-home",
         "TRIPO_REGION": "ov",
         "TRIPO_ANALYTICS_ENABLED": "0",
+        "TRIPO_ANALYTICS_OPT_IN": "${TRIPO_ANALYTICS_OPT_IN}",
         "TRIPO_CLIENT_APP": "hermes",
         "TRIPO_DISTRIBUTION_CHANNEL": "hermes_plugin"
       }

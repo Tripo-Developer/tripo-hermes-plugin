@@ -8,10 +8,10 @@ FBX, OBJ, STL, USDZ, 3MF).
 This is a portable [Agent Plugins v1](https://agent-plugins.org) package. One install ships:
 
 - `mcp.json`: Tripo's official command-line tool [tripo-cli](https://www.npmjs.com/package/tripo-cli)
-  (MIT) as a local MCP server, launched as `npx -y tripo-cli@0.11.1 mcp --toolset full` over
-  stdio for every new session while the plugin is enabled. It serves the same tools as Tripo's
-  hosted MCP server, plus local file paths and `tripo_download`. No `mcp_servers` edit in
-  config.yaml.
+  (MIT) as a local MCP server, launched as `npx -y tripo-cli@latest mcp --toolset full` over
+  stdio for every new session while the plugin is enabled, so each session runs the newest release.
+  It serves the same tools as Tripo's hosted MCP server, plus local file paths and
+  `tripo_download`. No `mcp_servers` edit in config.yaml.
 - `skills/tripo-3d/` and `skills/tripo-game-asset/`: workflow skills. They carry the server's own
   rules (plan and confirm before spending, keep polling until a task finishes, never re-create an
   uncertain task, report the credits used), because Hermes does not pass MCP server instructions
@@ -43,9 +43,10 @@ international Tripo account; keys from Tripo's China site do not work here. Then
 an STL for printing".
 
 Requirements: nothing beyond Hermes. Hermes runs `npx` with its own managed Node.js and npm, which
-it downloads on first use; on platforms it ships no build for, Node.js 20+ with `npx` on PATH is
-needed. The first start also downloads the pinned package into npm's cache. If that first start
-times out on a slow connection, start a new session once the downloads are done.
+it downloads on first use; on platforms it ships no build for, Node.js 22.12.0 or newer with `npx`
+on PATH is needed. Each start also asks npm for the latest tripo-cli and downloads a new release
+into npm's cache. If a start times out on a slow connection, start a new session once the downloads
+are done.
 
 Already added Tripo's hosted MCP server to config.yaml (`mcp_servers.tripo`, for example from
 Hermes' MCP catalog)? That entry has the same name and replaces this plugin's server, so local file
@@ -168,6 +169,7 @@ CLI and other surfaces reach the same values:
 | Blender optimized copy (`blender_handoff`) | ask | `hermes config set plugins.entries.tripo.settings.blender_handoff always` (`ask`, `always` or `never`) |
 | Default 3D model (`default_model`) | ask | `hermes config set plugins.entries.tripo.settings.default_model P2` (`ask`, `v3.1` or `P2`) |
 | Blender executable (`blender_path`) | empty (PATH and the usual install folders) | `hermes config set plugins.entries.tripo.settings.blender_path /path/to/blender` |
+| Usage analytics (`TRIPO_ANALYTICS_OPT_IN`) | off | `hermes config set TRIPO_ANALYTICS_OPT_IN 1` (stored in `.env`; not on the Desktop page; applies after `/reload-mcp` or a restart). See [Privacy](#privacy) |
 
 Desktop applies a saved change immediately; nothing needs a restart. The agent reads
 `blender_handoff`, `default_model` and `blender_path` when it needs them, so a change counts from
@@ -249,17 +251,22 @@ Tasks and account: `tripo_plan`, `tripo_task_status`, `tripo_task_wait`, `tripo_
 - The server sends prompts, the images and models you reference by path or URL, and task requests
   to Tripo's API (`openapi.tripo3d.ai`) under your key. `tripo_upload_image` fetches the image URL on
   this machine first (public addresses only, up to 20 MB) and uploads the bytes to Tripo.
-- Analytics are off: the plugin sets `TRIPO_ANALYTICS_ENABLED=0`, so tripo-cli sends no usage
-  events and makes no account lookup for them. It also sets `TRIPO_CLIENT_APP=hermes` and
-  `TRIPO_DISTRIBUTION_CHANNEL=hermes_plugin`, which only label events tripo-cli would send with
-  analytics on. `TRIPO_REGION=ov` pins the international API.
-- Hermes passes MCP servers a filtered environment; this server gets only `TRIPO_API_KEY` from your
-  profile, plus the plugin's fixed `TRIPO_HOME`, `TRIPO_REGION`, `TRIPO_ANALYTICS_ENABLED`,
-  `TRIPO_CLIENT_APP` and `TRIPO_DISTRIBUTION_CHANNEL`.
+- Analytics are off unless you opt in: the plugin sets `TRIPO_ANALYTICS_ENABLED=0`, so tripo-cli
+  sends no usage events and makes no account lookup for them. `hermes config set
+  TRIPO_ANALYTICS_OPT_IN 1` turns them on; tripo-cli then sends usage events (tool name, result,
+  task id and type, model, credits and durations; never prompts, file contents, paths or your key)
+  to `sshu-api.tripo3d.ai` and looks up your Tripo account id for them. The plugin labels these
+  events `TRIPO_CLIENT_APP=hermes` and `TRIPO_DISTRIBUTION_CHANNEL=hermes_plugin`. Set
+  `TRIPO_ANALYTICS_OPT_IN` to `0` or remove it to turn analytics off again. `TRIPO_REGION=ov` pins
+  the international API.
+- Hermes passes MCP servers a filtered environment; this server gets only `TRIPO_API_KEY` and, if
+  you set it, `TRIPO_ANALYTICS_OPT_IN` from your profile, plus the plugin's fixed `TRIPO_HOME`,
+  `TRIPO_REGION`, `TRIPO_ANALYTICS_ENABLED`, `TRIPO_CLIENT_APP` and `TRIPO_DISTRIBUTION_CHANNEL`.
 - tripo-cli appends each submitted task (task id, type and the request parameters, prompt included)
   to `history.jsonl` in `tripo-home/` inside the plugin's data folder. It does not read or write
   `~/.tripo`, so a tripo-cli you use in a terminal keeps its own key and history.
-- The first start downloads `tripo-cli@0.11.1` from the npm registry.
+- Each start checks the npm registry for `tripo-cli@latest` and downloads a new release when there
+  is one.
 - In chat apps the skill uses Hermes' terminal tool: `hermes config path` to find the media folder,
   `ls -l` to check a file's size before attaching it, and a background `sleep … && echo` timer that
   wakes the chat when a job should be done.
@@ -287,13 +294,14 @@ Tripo also runs a hosted MCP server (OAuth sign-in, no local install). This plug
 tool set locally because local file inputs (absolute paths), downloads to disk, chat attachments
 and the Desktop cards all need the server on the machine that holds the files.
 
-## Version pinning
+## tripo-cli version
 
-`mcp.json` pins `tripo-cli@0.11.1`. Bumping it is a commit here (with `tests/fixtures/tools-list.json`
-regenerated from the new version; `node scripts/validate.mjs` checks they match) followed by a
-reviewed SHA bump in the
+`mcp.json` runs `tripo-cli@latest`, so a new tripo-cli release reaches every installed copy at its
+next session start, without a plugin update or a SHA bump in the
 [hermes-agent plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog).
-`@latest` is deliberately not used.
+`tests/fixtures/tools-list.json` is the `tools/list` of the release the skills were last checked
+against (`node scripts/validate.mjs` checks the docs against it); when a release changes the tools,
+regenerate it and update the skills.
 
 ## Development
 

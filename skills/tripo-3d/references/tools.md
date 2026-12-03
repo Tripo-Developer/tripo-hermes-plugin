@@ -71,9 +71,9 @@ For `tripo_text_to_3d`, `tripo_image_to_3d` and `tripo_multiview_to_3d`.
 | `prompt`, `negative_prompt` | – | text tool only; ≤1024 / ≤255 chars |
 | `face_limit` | adaptive | upper bound on faces; P2 and P1 ranges above |
 | `texture`, `pbr` | `true`, `false` | `pbr: true` only when the user explicitly asks for PBR; it forces `texture: true`; both `false` = bare geometry, no texture credits |
-| `texture_quality` | `standard` | `detailed` (HD), `extreme` (8K), `fast` (v3.5 textures only) |
-| `texture_version` | from `model` | `v3.5` newest (unlocks `delight`, `fast`), `v3.0` default, `v2.5` |
-| `delight` | `true` | v3.5 textures: remove baked-in lighting from the reference |
+| `texture_quality` | `standard` | `detailed` (HD), `extreme` (8K), `fast` (requires effective v3.5) |
+| `texture_version` | v3.5 (v2.5 for H2.5 geometry) | accepts `v3.5`, `v3.0`, and `v2.5`. The API runs v3.0 as v3.5 |
+| `delight` | `true` for explicit v3.5, `false` for default v3.5 or explicit v3.0 | Remove baked-in lighting from the reference. Explicit values take priority with effective v3.5. v2.5 ignores this setting |
 | `geometry_quality` | `standard` | `detailed` = finer geometry, up to 2M faces; v3.x only |
 | `quad` | `false` | quad mesh, delivered as FBX; v3.x and P2 |
 | `smart_low_poly` | `false` | hand-modelled-style low poly; `face_limit` 500–20000 tri / 500–10000 quad; v3.x only |
@@ -95,7 +95,7 @@ finished `tripo_image_to_multiview` / `tripo_edit_multiview` task.
 
 | tool | arguments and constraints |
 |---|---|
-| `tripo_texture` | `texture_quality`, `pbr` (`false` unless the user explicitly asks for PBR), `texture_seed`, `texture_alignment`, `bake`, `delight`, `part_names` (segmented models), `compress`; `model` `v3.0` (default), `v3.5` (newest), `v2.5`. Guidance: one of `prompt` (with optional `style_image`), `image`, or `images` (front, left, back, right) |
+| `tripo_texture` | `texture_quality`, `pbr` (`false` unless the user explicitly asks for PBR), `texture_seed`, `texture_alignment`, `bake`, `delight`, `part_names` (segmented models), `compress`; `model` `v3.5` (API default), `v3.0` (runs as v3.5), `v2.5`. `fast` requires effective v3.5. Omitted or v3.0 defaults `delight` to false, explicit v3.5 defaults it to true. Guidance: one of `prompt` (with optional `style_image`), `image`, or `images` (front, left, back, right) |
 | `tripo_convert` | `format` GLTF/USDZ/FBX/OBJ/STL/3MF (3MF = single-colour print). Mesh: `face_limit`, `quad`, `force_symmetry`, `flatten_bottom` + `flatten_bottom_threshold`. Texture: `texture_size` (4096), `texture_format`, `bake`, `pack_uv`, `export_vertex_colors`. Export: `pivot_to_center_bottom`, `scale_factor`, `auto_size`, `with_animation`, `animate_in_place`, `part_names`, `export_orientation`, `fbx_preset` blender/3dsmax/mixamo. Quads cannot export GLTF |
 | `tripo_import_model` | an existing model (local path, URL or file_token) becomes a task with a preview |
 | `tripo_rig_check` | free; result says `riggable` and the recommended `rig_type` |

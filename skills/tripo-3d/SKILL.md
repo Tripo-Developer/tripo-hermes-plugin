@@ -1,7 +1,7 @@
 ---
 name: tripo-3d
 description: "Create 3D models with Tripo from a text prompt, one image or several views, then texture, rig, animate, retopologize, segment or convert them (GLB, FBX, OBJ, STL, USDZ, 3MF). Use when the user asks for a 3D model, prop, character, game asset, rigged or animated character, AR file, 3D print or an image made with Tripo, wants to process a model they already have (including an optimized Blender copy for game testing), or asks about their Tripo credits or earlier Tripo tasks."
-version: 0.1.1
+version: 0.1.2
 author: VAST
 license: MIT
 metadata:
@@ -39,7 +39,7 @@ report the credits used.
 ## Prerequisites
 
 - The `tripo` plugin installed and enabled, then a NEW Hermes session so the MCP tools load.
-  The first start downloads Hermes' managed Node.js and the pinned tripo-cli; when the tools are
+  The first start downloads Hermes' managed Node.js and the latest tripo-cli; when the tools are
   missing, follow How to Run below.
 - A Tripo API key from an international Tripo account, created at developers.tripo3d.ai/en/keys.
   It goes into Hermes Desktop **Settings → Plugins → Tripo**, or `hermes config set TRIPO_API_KEY tsk_...`

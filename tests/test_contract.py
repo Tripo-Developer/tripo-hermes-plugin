@@ -40,11 +40,11 @@ def package(tmp_path, monkeypatch):
     return load_agent_plugin(root, home / "plugin-data" / "tripo")
 
 
-def test_core_loads_the_package_as_an_untrusted_pinned_server_with_its_skills(package):
+def test_core_loads_the_package_as_an_untrusted_server_with_its_skills(package):
     server = package.mcp_servers["tripo"]
     assert server["trust"] == "untrusted"  # every call that is not read-only asks first
     args = [str(a) for a in server.get("args", [])]
-    assert any(re.fullmatch(r"tripo-cli@\d+\.\d+\.\d+", a) for a in args), args  # pinned, never @latest
+    assert "tripo-cli@latest" in args, args
     assert args[-3:] == ["mcp", "--toolset", "full"], args
     assert [s.name for s in package.skills] == ["tripo-3d", "tripo-game-asset"]
     # A declaration key this core does not know yet may only warn; anything else is a broken package.
@@ -74,6 +74,19 @@ def test_core_hands_the_server_the_profiles_tripo_key_and_no_other_credential(pa
     monkeypatch.delenv("TRIPO_API_KEY")
     env = _build_safe_env(_interpolate_env_vars(declared))
     assert "TRIPO_API_KEY" not in env  # unset: the CLI says to set the key, never sees a literal ${...}
+
+
+def test_core_keeps_analytics_off_until_the_user_opts_in(package, monkeypatch):
+    from tools.mcp_tool_config import _build_safe_env, _interpolate_env_vars
+
+    declared = package.mcp_servers["tripo"]["env"]
+    monkeypatch.delenv("TRIPO_ANALYTICS_OPT_IN", raising=False)
+    env = _build_safe_env(_interpolate_env_vars(declared))
+    assert env["TRIPO_ANALYTICS_ENABLED"] == "0" and "TRIPO_ANALYTICS_OPT_IN" not in env, env
+
+    monkeypatch.setenv("TRIPO_ANALYTICS_OPT_IN", "1")
+    env = _build_safe_env(_interpolate_env_vars(declared))
+    assert env["TRIPO_ANALYTICS_OPT_IN"] == "1", env
 
 
 def test_core_asks_before_every_tripo_call_that_is_not_read_only(package):
