@@ -7,8 +7,8 @@ texture, model-specific options, quad output is FBX) and reports what it changed
 
 ## Tools
 
-"Prompts" means Hermes asks the user before the call (the server is untrusted and only read-only
-tools skip the prompt).
+"Prompts" means Hermes asks the user before the call (the server is untrusted; before Hermes 1.0
+only read-only tools skip the prompt, and Hermes 1.0 asks for those too).
 
 | tool | does | credits | prompts |
 |---|---|---|---|

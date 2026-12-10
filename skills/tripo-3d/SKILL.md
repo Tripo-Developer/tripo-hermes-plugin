@@ -71,8 +71,9 @@ workaround: it cannot read local files, download into the plugin's folder or fee
 their "not found" for `tripo` is expected.
 
 The server is marked untrusted, so Hermes asks the user before every call that is not read-only.
-Six tools are read-only and never prompt: `tripo_plan`, `tripo_task_status`, `tripo_task_wait`,
-`tripo_task_list`, `tripo_balance`, `tripo_usage`. Everything else prompts, including the free
+Six tools are read-only: `tripo_plan`, `tripo_task_status`, `tripo_task_wait`, `tripo_task_list`,
+`tripo_balance`, `tripo_usage`. Before Hermes 1.0 they never prompt; Hermes 1.0 asks for them too.
+Everything else prompts, including the free
 `tripo_upload_image`, `tripo_import_model`, `tripo_rig_check` and `tripo_download` (they upload
 or write files). On Hermes builds after v0.22.5 the prompt's "for this session" answer keeps that
 one tool allowed for the rest of the chat and "Always" for every chat of the profile; on v0.22.5

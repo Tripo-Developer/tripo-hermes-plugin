@@ -91,8 +91,10 @@ Two more start from a model:
 Most Tripo tools spend credits (from 5 for a plain conversion to over 100 for a P2 generation; the
 skill's `references/tools.md` lists the prices). The plugin marks the server `trust: untrusted`, so Hermes asks before every call that is
 not read-only: creates, and also the free uploads, imports, rig checks and downloads, because they
-send or write files. Six read-only tools run without a prompt: `tripo_plan`, `tripo_task_status`,
-`tripo_task_wait`, `tripo_task_list`, `tripo_balance`, `tripo_usage`. Before any paid call the skill
+send or write files. Before Hermes 1.0, six read-only tools run without a prompt: `tripo_plan`,
+`tripo_task_status`, `tripo_task_wait`, `tripo_task_list`, `tripo_balance`, `tripo_usage`. Hermes 1.0
+ignores an untrusted server's read-only hints and asks for these too; answer *Allow for this session*
+to stop repeat prompts while a task runs. Before any paid call the skill
 has the agent draft the steps with `tripo_plan`, state the approximate credits and wait for your
 yes; at the end it reports the real charges from `tripo_usage`. Unattended runs (cron,
 `hermes chat -q`, a gateway with no approver) cannot approve, so with the default settings paid

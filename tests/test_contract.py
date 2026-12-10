@@ -25,14 +25,20 @@ TOOLS = json.loads((ROOT / "tests" / "fixtures" / "tools-list.json").read_text(e
 READ_ONLY = {t["name"] for t in TOOLS if (t.get("annotations") or {}).get("readOnlyHint") is True}
 
 
-def mcp_core(name):
-    """Core's MCP module: tools/mcp/<name>.py on main, tools/mcp_tool_<name>.py up to v0.23."""
+def mcp_core(attr, *modules):
+    """A function of core's MCP package from the first of `modules` that has it, as tools/mcp/<module>.py (main)
+    or tools/mcp_tool_<module>.py (up to v0.23). Main also moves functions between modules: newest module first."""
     import importlib
 
-    try:
-        return importlib.import_module(f"tools.mcp.{name}")
-    except ModuleNotFoundError:
-        return importlib.import_module(f"tools.mcp_tool_{name}")
+    for module in modules:
+        for path in (f"tools.mcp.{module}", f"tools.mcp_tool_{module}"):
+            try:
+                found = importlib.import_module(path)
+            except ModuleNotFoundError:
+                continue
+            if hasattr(found, attr):
+                return getattr(found, attr)
+    raise AttributeError(f"{attr} is in none of core's MCP modules {modules}")
 
 
 @pytest.fixture
@@ -72,8 +78,8 @@ def test_core_runs_the_server_in_the_plugins_data_folder_on_the_international_ap
 
 
 def test_core_hands_the_server_the_profiles_tripo_key_and_no_other_credential(package, monkeypatch):
-    config = mcp_core("config")
-    _build_safe_env, _interpolate_env_vars = config._build_safe_env, config._interpolate_env_vars
+    _build_safe_env = mcp_core("_build_safe_env", "transport", "config")
+    _interpolate_env_vars = mcp_core("_interpolate_env_vars", "transport", "config")
 
     declared = package.mcp_servers["tripo"]["env"]
     monkeypatch.setenv("TRIPO_API_KEY", "tsk_fake")
@@ -88,8 +94,8 @@ def test_core_hands_the_server_the_profiles_tripo_key_and_no_other_credential(pa
 
 
 def test_core_keeps_analytics_off_until_the_user_opts_in(package, monkeypatch):
-    config = mcp_core("config")
-    _build_safe_env, _interpolate_env_vars = config._build_safe_env, config._interpolate_env_vars
+    _build_safe_env = mcp_core("_build_safe_env", "transport", "config")
+    _interpolate_env_vars = mcp_core("_interpolate_env_vars", "transport", "config")
 
     declared = package.mcp_servers["tripo"]["env"]
     monkeypatch.delenv("TRIPO_ANALYTICS_OPT_IN", raising=False)
@@ -102,25 +108,28 @@ def test_core_keeps_analytics_off_until_the_user_opts_in(package, monkeypatch):
 
 
 def test_core_asks_before_every_tripo_call_that_is_not_read_only(package):
-    _trust_gate_check = mcp_core("handlers")._trust_gate_check
-    _record_tool_trust_metadata = mcp_core("registration")._record_tool_trust_metadata
+    _trust_gate_check = mcp_core("_trust_gate_check", "policy", "handlers")
+    _record_tool_trust_metadata = mcp_core("_record_tool_trust_metadata", "handlers", "registration")
 
     tools = [SimpleNamespace(name=t["name"], annotations=SimpleNamespace(**t["annotations"]) if t.get("annotations") else None)
              for t in TOOLS]
     _record_tool_trust_metadata("tripo", package.mcp_servers["tripo"], tools)
+    read_only_asks = set()
     for tool in tools:
         refused = (_trust_gate_check("tripo", tool.name) or "").lower()
+        asked = "not approve" in refused or "blocked" in refused
         if tool.name in READ_ONLY:
-            assert refused == "", (tool.name, refused)  # read-only calls never prompt
+            assert asked or refused == "", (tool.name, refused)  # Hermes 1.0 asks for read-only calls too, earlier cores never
+            read_only_asks.add(asked)
         else:
-            assert "not approve" in refused or "blocked" in refused, (tool.name, refused)
-    assert len(READ_ONLY) == 6, READ_ONLY
+            assert asked, (tool.name, refused)
+    assert len(READ_ONLY) == 6 and len(read_only_asks) == 1, (READ_ONLY, read_only_asks)
 
 
 def test_core_lets_a_tripo_call_outlast_the_servers_longest_wait(package):
     """tripo_task_wait blocks up to its schema maximum, then reads the task once more: on a timeout shorter than
     twice that the call is cut off mid-wait, and repeated timeouts trip the server's breaker."""
-    _resolve_tool_timeout = mcp_core("common")._resolve_tool_timeout
+    _resolve_tool_timeout = mcp_core("_resolve_tool_timeout", "models", "common")
 
     wait = next(t for t in TOOLS if t["name"] == "tripo_task_wait")
     longest = wait["inputSchema"]["properties"]["timeout_seconds"]["maximum"]
