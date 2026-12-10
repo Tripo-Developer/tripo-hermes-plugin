@@ -2,9 +2,9 @@
 
 ## 0.1.2
 
-- Run `tripo-cli@latest` instead of a pinned release, so tripo-cli updates reach every session
-  without a plugin update. Tool reference synced with tripo-cli 0.11.3 (opt-in analytics, updated
-  texture defaults).
+- Pin `tripo-cli@0.11.5` instead of 0.11.1; a new tripo-cli release ships only through a reviewed
+  catalog SHA bump, never `@latest`. Tool reference synced with tripo-cli 0.11.3 (opt-in analytics,
+  updated texture defaults).
 - Analytics stay off by default; `hermes config set TRIPO_ANALYTICS_OPT_IN 1` opts in, and
   `README.md` discloses what is then sent.
 - Tool reference synced with tripo-cli 0.11.5: generation and texture `v2.5` (`v2.5-20250123`),

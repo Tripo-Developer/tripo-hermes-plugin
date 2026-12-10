@@ -58,8 +58,9 @@ if (existsSync(join(ROOT, 'dashboard/manifest.json'))) {
 }
 
 console.log('MCP launch');
+const pin = (launch.args ?? []).map((arg) => /^tripo-cli@(.+)$/.exec(arg)?.[1]).find(Boolean);
 check(launch.command === 'npx' && launch.args?.[0] === '-y', 'launched with npx -y');
-check(launch.args?.includes('tripo-cli@latest'), 'runs tripo-cli@latest');
+check(/^\d+\.\d+\.\d+$/.test(pin ?? ''), `tripo-cli is pinned to an exact version (${pin ?? 'not found'})`);
 check(launch.args?.slice(-3).join(' ') === 'mcp --toolset full', 'runs mcp --toolset full');
 check(launch.cwd === '${PLUGIN_DATA}', 'cwd is the plugin data directory');
 check(launch.env?.TRIPO_API_KEY === '${TRIPO_API_KEY}', 'TRIPO_API_KEY is filled in by Hermes at connect time');
@@ -68,7 +69,7 @@ check(launch.env?.TRIPO_REGION === 'ov', 'international region only (TRIPO_REGIO
 check(launch.env?.TRIPO_ANALYTICS_ENABLED === '0', 'telemetry off by default');
 check(launch.env?.TRIPO_ANALYTICS_OPT_IN === '${TRIPO_ANALYTICS_OPT_IN}', 'telemetry only turns on through the user\'s own TRIPO_ANALYTICS_OPT_IN');
 check(launch.env?.TRIPO_CLIENT_APP === 'hermes' && launch.env?.TRIPO_DISTRIBUTION_CHANNEL === 'hermes_plugin', 'analytics attribute calls to the Hermes plugin');
-check(/^\d+\.\d+\.\d+$/.test(fixture.tripo_cli ?? '') && fixture.toolset === 'full', `the tool snapshot comes from tripo-cli ${fixture.tripo_cli} full`);
+check(fixture.tripo_cli === pin && fixture.toolset === 'full', `the tool snapshot comes from tripo-cli ${fixture.tripo_cli} full (matches the pin)`);
 
 console.log('Approval and billing');
 check(server.trust === 'untrusted', 'trust: untrusted (write calls ask first)');
@@ -120,7 +121,7 @@ for (const path of shipped) {
   }
   // CHANGELOG entries record the versions earlier releases pinned.
   for (const match of rel === 'CHANGELOG.md' ? [] : text.matchAll(/tripo-cli@(\d+\.\d+\.\d+)/g)) {
-    fail(`${rel} says tripo-cli@${match[1]}; the plugin runs tripo-cli@latest`);
+    if (match[1] !== pin) fail(`${rel} says tripo-cli@${match[1]}, not the pinned ${pin}`);
   }
   if (/\.md$/.test(rel) || rel === 'plugin.json') {
     for (const match of text.matchAll(/\btripo_[a-z0-9]+(?:_[a-z0-9]+)*\b/g)) {
@@ -128,7 +129,7 @@ for (const path of shipped) {
     }
   }
 }
-check(read('README.md').includes('tripo-cli@latest') && manifest.description?.includes('tripo-cli@latest'), 'README and the plugin.json description say tripo-cli@latest');
+check(read('README.md').includes(`tripo-cli@${pin}`) && manifest.description?.includes(`tripo-cli@${pin}`), 'README and the plugin.json description name the pinned tripo-cli version');
 ok(`scanned ${shipped.length} files`);
 
 if (failures > 0) {

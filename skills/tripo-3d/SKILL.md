@@ -39,7 +39,7 @@ report the credits used.
 ## Prerequisites
 
 - The `tripo` plugin installed and enabled, then a NEW Hermes session so the MCP tools load.
-  The first start downloads Hermes' managed Node.js and the latest tripo-cli; when the tools are
+  The first start downloads Hermes' managed Node.js and the pinned tripo-cli; when the tools are
   missing, follow How to Run below.
 - A Tripo API key from an international Tripo account, created at developers.tripo3d.ai/en/keys.
   It goes into Hermes Desktop **Settings → Plugins → Tripo**, or `hermes config set TRIPO_API_KEY tsk_...`
