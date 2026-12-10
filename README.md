@@ -8,7 +8,7 @@ FBX, OBJ, STL, USDZ, 3MF).
 This is a portable [Agent Plugins v1](https://agent-plugins.org) package. One install ships:
 
 - `mcp.json`: Tripo's official command-line tool [tripo-cli](https://www.npmjs.com/package/tripo-cli)
-  (MIT) as a local MCP server, launched as `npx -y tripo-cli@0.11.5 mcp --toolset full` over
+  (MIT) as a local MCP server, launched as `npx -y tripo-cli@0.11.6 mcp --toolset full` over
   stdio for every new session while the plugin is enabled. It serves the same tools as Tripo's
   hosted MCP server, plus local file paths and `tripo_download`. No `mcp_servers` edit in
   config.yaml.
@@ -266,7 +266,7 @@ Tasks and account: `tripo_plan`, `tripo_task_status`, `tripo_task_wait`, `tripo_
 - tripo-cli appends each submitted task (task id, type and the request parameters, prompt included)
   to `history.jsonl` in `tripo-home/` inside the plugin's data folder. It does not read or write
   `~/.tripo`, so a tripo-cli you use in a terminal keeps its own key and history.
-- The first start downloads `tripo-cli@0.11.5` from the npm registry.
+- The first start downloads `tripo-cli@0.11.6` from the npm registry.
 - In chat apps the skill uses Hermes' terminal tool: `hermes config path` to find the media folder,
   `ls -l` to check a file's size before attaching it, and a background `sleep … && echo` timer that
   wakes the chat when a job should be done.
@@ -296,7 +296,7 @@ and the Desktop cards all need the server on the machine that holds the files.
 
 ## Version pinning
 
-`mcp.json` pins `tripo-cli@0.11.5`. Bumping it is a commit here (with `tests/fixtures/tools-list.json`
+`mcp.json` pins `tripo-cli@0.11.6`. Bumping it is a commit here (with `tests/fixtures/tools-list.json`
 regenerated from the new version; `node scripts/validate.mjs` checks they match) followed by a
 reviewed SHA bump in the
 [hermes-agent plugin catalog](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog).

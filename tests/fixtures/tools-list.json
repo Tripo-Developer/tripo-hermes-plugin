@@ -1,11 +1,11 @@
 {
-  "tripo_cli": "0.11.5",
+  "tripo_cli": "0.11.6",
   "toolset": "full",
   "tools": [
     {
       "name": "tripo_plan",
       "title": "Plan workflow (confirm before running)",
-      "description": "Draft an advisory workflow, not an authorization ticket or execution gate. Free, no upstream call. For 3D generation steps supply structured generation parameters to resolve the final model using the same rules as dry_run; v3.1/P2 generation steps then carry the official list price of that step as cost_estimate, while P1, legacy models and all other steps are not_estimated (never zero credits). Legacy free-text params are not parsed or validated; model stays unresolved. Review an exact dry_run payload, and current pricing for not_estimated steps, before confirming any billed call. Skip for pure read-only queries.",
+      "description": "Draft an advisory workflow, not an authorization ticket or execution gate. Free, no upstream call. For 3D generation steps supply structured generation parameters to resolve the final model using the same rules as dry_run; v3.1/H3.5/P2 generation steps then carry the official list price of that step as cost_estimate, while P1, legacy models and all other steps are not_estimated (never zero credits). Legacy free-text params are not parsed or validated; model stays unresolved. Review an exact dry_run payload, and current pricing for not_estimated steps, before confirming any billed call. Skip for pure read-only queries.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -64,7 +64,7 @@
                     "model": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+                      "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; v3.5-20261108 (H3.5, tripo-v3.5) is the H-series Preview model with up to 2M triangles (5M with geometry_quality=detailed) and upscale, but no quad or smart_low_poly; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 and 30–60 for H3.5 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
                     },
                     "texture": {
                       "type": "boolean",
@@ -104,7 +104,7 @@
                         "standard",
                         "detailed"
                       ],
-                      "description": "detailed = Ultra mode with finer geometry and up to 2M faces (v3.x only; extra credits)"
+                      "description": "detailed = Ultra mode with finer geometry and up to 2M faces, 5M on H3.5 (v3.x only; extra credits)"
                     },
                     "face_limit": {
                       "type": "integer",
@@ -113,15 +113,19 @@
                     },
                     "quad": {
                       "type": "boolean",
-                      "description": "quad topology (P2 or v3.x; output is FBX); does not change the selected model"
+                      "description": "quad topology (P2, v3.1 or v3.0; output is FBX); does not change the selected model"
                     },
                     "smart_low_poly": {
                       "type": "boolean",
-                      "description": "game-style low-poly output (v3.x only; face_limit 500–20000)"
+                      "description": "game-style low-poly output (v3.1 or v3.0 only; face_limit 500–20000)"
                     },
                     "generate_parts": {
                       "type": "boolean",
                       "description": "segmented editable parts, bare geometry (v3.x only)"
+                    },
+                    "upscale": {
+                      "type": "boolean",
+                      "description": "upscale a low-resolution input before generation (H3.5 only, no extra credits during Preview)"
                     },
                     "auto_size": {
                       "type": "boolean",
@@ -302,7 +306,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; v3.5-20261108 (H3.5, tripo-v3.5) is the H-series Preview model with up to 2M triangles (5M with geometry_quality=detailed) and upscale, but no quad or smart_low_poly; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 and 30–60 for H3.5 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -342,7 +346,7 @@
               "standard",
               "detailed"
             ],
-            "description": "detailed = Ultra mode with finer geometry and up to 2M faces (v3.x only; extra credits)"
+            "description": "detailed = Ultra mode with finer geometry and up to 2M faces, 5M on H3.5 (v3.x only; extra credits)"
           },
           "face_limit": {
             "type": "integer",
@@ -351,15 +355,19 @@
           },
           "quad": {
             "type": "boolean",
-            "description": "quad topology (P2 or v3.x; output is FBX); does not change the selected model"
+            "description": "quad topology (P2, v3.1 or v3.0; output is FBX); does not change the selected model"
           },
           "smart_low_poly": {
             "type": "boolean",
-            "description": "game-style low-poly output (v3.x only; face_limit 500–20000)"
+            "description": "game-style low-poly output (v3.1 or v3.0 only; face_limit 500–20000)"
           },
           "generate_parts": {
             "type": "boolean",
             "description": "segmented editable parts, bare geometry (v3.x only)"
+          },
+          "upscale": {
+            "type": "boolean",
+            "description": "upscale a low-resolution input before generation (H3.5 only, no extra credits during Preview)"
           },
           "auto_size": {
             "type": "boolean",
@@ -612,7 +620,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; v3.5-20261108 (H3.5, tripo-v3.5) is the H-series Preview model with up to 2M triangles (5M with geometry_quality=detailed) and upscale, but no quad or smart_low_poly; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 and 30–60 for H3.5 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -652,7 +660,7 @@
               "standard",
               "detailed"
             ],
-            "description": "detailed = Ultra mode with finer geometry and up to 2M faces (v3.x only; extra credits)"
+            "description": "detailed = Ultra mode with finer geometry and up to 2M faces, 5M on H3.5 (v3.x only; extra credits)"
           },
           "face_limit": {
             "type": "integer",
@@ -661,15 +669,19 @@
           },
           "quad": {
             "type": "boolean",
-            "description": "quad topology (P2 or v3.x; output is FBX); does not change the selected model"
+            "description": "quad topology (P2, v3.1 or v3.0; output is FBX); does not change the selected model"
           },
           "smart_low_poly": {
             "type": "boolean",
-            "description": "game-style low-poly output (v3.x only; face_limit 500–20000)"
+            "description": "game-style low-poly output (v3.1 or v3.0 only; face_limit 500–20000)"
           },
           "generate_parts": {
             "type": "boolean",
             "description": "segmented editable parts, bare geometry (v3.x only)"
+          },
+          "upscale": {
+            "type": "boolean",
+            "description": "upscale a low-resolution input before generation (H3.5 only, no extra credits during Preview)"
           },
           "auto_size": {
             "type": "boolean",
@@ -828,7 +840,7 @@
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
+            "description": "P2-20260801 (P2, P2.0) is the default 3D generation model (48–50000 tri / 48–25000 quad); v3.1-20260211 (v3.1, H3.1) is the H-series flagship for dense geometry and v3-only options; v3.5-20261108 (H3.5, tripo-v3.5) is the H-series Preview model with up to 2M triangles (5M with geometry_quality=detailed) and upscale, but no quad or smart_low_poly; P1-20260311 (P1, P1.0) is an explicit lower-cost P-series choice (50–20000 faces); v3.0-20250812 (H3.0) is legacy. Full version IDs and short names are accepted. An explicit model wins; prompt and parameters do not select another model. Explicitly pass the confirmed model from tripo_plan to the generation call. Unsupported parameters are removed with notes, and P2 face budgets outside its range are rejected; choose v3.1 explicitly when its capabilities are required. P2 lists at 100–130 credits per generation versus 10–50 for v3.1 and 30–60 for H3.5 before add-ons; dry_run and tripo_plan report the list price (P1 and legacy models are not estimated)."
           },
           "texture": {
             "type": "boolean",
@@ -868,7 +880,7 @@
               "standard",
               "detailed"
             ],
-            "description": "detailed = Ultra mode with finer geometry and up to 2M faces (v3.x only; extra credits)"
+            "description": "detailed = Ultra mode with finer geometry and up to 2M faces, 5M on H3.5 (v3.x only; extra credits)"
           },
           "face_limit": {
             "type": "integer",
@@ -877,15 +889,19 @@
           },
           "quad": {
             "type": "boolean",
-            "description": "quad topology (P2 or v3.x; output is FBX); does not change the selected model"
+            "description": "quad topology (P2, v3.1 or v3.0; output is FBX); does not change the selected model"
           },
           "smart_low_poly": {
             "type": "boolean",
-            "description": "game-style low-poly output (v3.x only; face_limit 500–20000)"
+            "description": "game-style low-poly output (v3.1 or v3.0 only; face_limit 500–20000)"
           },
           "generate_parts": {
             "type": "boolean",
             "description": "segmented editable parts, bare geometry (v3.x only)"
+          },
+          "upscale": {
+            "type": "boolean",
+            "description": "upscale a low-resolution input before generation (H3.5 only, no extra credits during Preview)"
           },
           "auto_size": {
             "type": "boolean",

@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-- Pin `tripo-cli@0.11.5` instead of 0.11.1; a new tripo-cli release ships only through a reviewed
+- Pin `tripo-cli@0.11.6` instead of 0.11.1; a new tripo-cli release ships only through a reviewed
   catalog SHA bump, never `@latest`. Tool reference synced with tripo-cli 0.11.3 (opt-in analytics,
   updated texture defaults).
 - Analytics stay off by default; `hermes config set TRIPO_ANALYTICS_OPT_IN 1` opts in, and
@@ -10,6 +10,9 @@
 - Tool reference synced with tripo-cli 0.11.5: generation and texture `v2.5` (`v2.5-20250123`),
   segmentation `v1.0-20250506` and image models `chat_image_1` / `chat_image_1.5` are retired and
   rejected. Rig `v2.5-20260210` and mesh completion `v1.0-20250506` are unchanged.
+- Tool reference synced with tripo-cli 0.11.6: H3.5 (`v3.5-20261108`, Preview) can be selected
+  explicitly on the three 3D generation tools, which gain `upscale` (H3.5 only). The default model
+  stays P2.
 - Hermes 1.0 asks before every call on an untrusted server, read-only ones included; the README and
   the skills say so. The contract tests find core's MCP functions in Hermes 1.0's module layout and
   accept either behaviour for read-only calls; every other call must still ask.
