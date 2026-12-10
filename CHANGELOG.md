@@ -10,9 +10,9 @@
 - Tool reference synced with tripo-cli 0.11.5: generation and texture `v2.5` (`v2.5-20250123`),
   segmentation `v1.0-20250506` and image models `chat_image_1` / `chat_image_1.5` are retired and
   rejected. Rig `v2.5-20260210` and mesh completion `v1.0-20250506` are unchanged.
-- Tool reference synced with tripo-cli 0.11.6: H3.5 (`v3.5-20261108`, Preview) can be selected
-  explicitly on the three 3D generation tools, which gain `upscale` (H3.5 only). The default model
-  stays P2.
+- tripo-cli 0.11.6's tool schemas offer H3.5 (`v3.5-20261108`, Preview) as an explicit model on the
+  three 3D generation tools, which gain `upscale` (H3.5 only); the tool snapshot is regenerated from
+  it. The default model stays P2 and the skills are unchanged.
 - Hermes 1.0 asks before every call on an untrusted server, read-only ones included; the README and
   the skills say so. The contract tests find core's MCP functions in Hermes 1.0's module layout and
   accept either behaviour for read-only calls; every other call must still ask.
